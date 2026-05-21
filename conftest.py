@@ -1,13 +1,14 @@
+import os
 import pytest
 import psycopg2
 from pr13 import create_app
 
 TEST_DB_CONFIG = {
-    "host": "localhost",
-    "port": 5432,
-    "database": "library_test_db",
-    "user": "postgres",
-    "password": "secret",
+    "host": os.environ.get("POSTGRES_HOST", "localhost"),
+    "port": int(os.environ.get("POSTGRES_PORT", "5432")),
+    "database": os.environ.get("POSTGRES_DB", "library_test_db"),
+    "user": os.environ.get("POSTGRES_USER", "postgres"),
+    "password": os.environ.get("POSTGRES_PASSWORD", "secret"),
 }
 
 @pytest.fixture(scope="session")
